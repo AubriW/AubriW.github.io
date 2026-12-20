@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Design and Engineering | Aubriana Wright</title>
+<meta name="description" content="Enhancement One of Aubriana Wright&#x27;s CS 499 ePortfolio: Software Design and Engineering.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Aubriana Wright <span>·</span> ePortfolio</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+<li><a href="index.html">Self-Assessment</a></li>
+<li><a href="code-review.html">Code Review</a></li>
+<li><a href="software-design.html" aria-current="page">Software Design</a></li>
+<li><a href="algorithms.html">Algorithms</a></li>
+<li><a href="databases.html">Databases</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Enhancement One</p>
+    <h1>Software Design and Engineering</h1>
+    <p>I rewrote my CS 360 Android app from Java to Kotlin and restructured it with the MVVM architecture, so every part has one job and the logic can be tested without a phone.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/AubriW/CS499-Weight-Tracking-App">Enhanced code</a>
+      <a class="btn btn-ghost" href="https://github.com/AubriW/CS360">Original code</a>
+      <a class="btn btn-ghost" href="#narrative">Narrative</a>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>Before and After</h2></div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th scope="col">Area</th><th scope="col">Original (CS 360)</th><th scope="col">Enhanced (CS 499)</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Language</th><td>Java</td><td>Kotlin</td></tr>
+<tr><th scope="row">Architecture</th><td>Almost all logic inside the screen classes (MainActivity was 288 lines)</td><td>MVVM with Views, ViewModels, and Repositories</td></tr>
+<tr><th scope="row">Threading</th><td>Database work on the main thread</td><td>Kotlin coroutines on a background thread</td></tr>
+<tr><th scope="row">History list</th><td>Rows built by hand and redrawn after every change</td><td>RecyclerView with DiffUtil</td></tr>
+<tr><th scope="row">Repeated logic</th><td>Input and goal checks copied into several places</td><td>One InputValidator and one GoalChecker</td></tr>
+<tr><th scope="row">Testing</th><td>None</td><td>Unit tests for validation, goal checks, and both ViewModels</td></tr>
+<tr><th scope="row">Extras</th><td>No way to log out, hard-coded colors</td><td>Logout button, colors and text in resource files</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:2rem">
+      <div class="card">
+        <h3>Key files</h3>
+        <ul>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/ui/main/WeightViewModel.kt">WeightViewModel.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/ui/main/MainActivity.kt">MainActivity.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/data/Repositories.kt">Repositories.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/domain/InputValidator.kt">InputValidator.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/test/java/com/example/cs360weighttrackingaubrianawright/ui/WeightViewModelTest.kt">WeightViewModelTest.kt</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Course outcomes</h3>
+        <ul class="outcomes"><li><strong>Outcome 4</strong> Industry-standard tools</li><li><strong>Outcome 3</strong> Design trade-offs</li><li><strong>Outcome 1</strong> Code others can review</li></ul>
+        <p style="margin-top:1rem">Downloads: <a href="files/Narrative_Enhancement_One_Software_Design_Wright.docx">narrative (Word)</a> · <a href="files/Original_Weight_Tracking_App_CS360.zip">original code (zip)</a> · <a href="files/Enhanced_Weight_Tracking_App_CS499.zip">enhanced code (zip)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="narrative" style="background:#fff;border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Narrative</p><h2>Enhancement One (Software Design and Engineering)</h2></div>
+    <div class="prose">
+<h3>Briefly describe the artifact. What is it? When was it created?</h3>
+<p>The artifact is my Weight Tracking App, an Android app I originally created in Java for CS 360 Mobile Architecture and Programming in the summer of 2025. It lets users create an account, set a goal weight, log their daily weight, view and remove past entries, and get a text message when they reach their goal. For this enhancement, I rewrote the entire app in Kotlin and restructured it using the Model-View-ViewModel (MVVM) architecture.</p>
+<h3>Justify the inclusion of the artifact in your ePortfolio.</h3>
+<p>I chose this app because it fits my goal of becoming a mobile developer, and because it was the first full app I ever built, so it shows a clear before and after of how much I've grown. The original version worked, but almost all of its logic was crammed into the screen classes. MainActivity alone was almost 300 lines and handled the screen, checking input, talking to the database, checking the goal, and even building each row of the history list by hand. The database also ran on the main thread, which can freeze the app as the data grows.</p>
+<p>In the enhanced version, I converted every class from Java to Kotlin, Google's preferred language for Android, and split the app into layers so each part has one job. The screens only show data, the ViewModels handle the logic, and the repositories are the only part that talks to the database. Database work now runs in the background with Kotlin coroutines, the history list uses a RecyclerView that only redraws what changes, and repeated code like the input checks and the goal check now lives in one place. I also replaced outdated Android code, moved hard-coded colors and text into resource files, added a logout button, and wrote 30 unit tests, which wasn't possible before because the logic was stuck inside the screens. The skills this shows are software architecture, learning and applying a new language, asynchronous programming, and testing.</p>
+<h3>Reflect on the process of enhancing the artifact.</h3>
+<p>The biggest thing I learned is how much the structure of an app affects everything else. When I first built it, I only focused on getting each feature to work, and I didn't think about how hard it would be to test or change later. Once the logic was out of the screens, I could test it in a few lines without even opening the emulator. The biggest challenge was learning Kotlin and coroutines while reorganizing the whole app at the same time. I also ran into a Gradle sync error after adding Kotlin, which showed me how one small mistake in a settings file can stop a whole project from building.</p>
+<p>My instructor accepted this milestone without asking for changes, so I used the time to polish it. I rewrote the code comments in plain language so they're easier for anyone to follow, and added an ENHANCEMENTS.md file that explains every change. This enhancement fully meets Outcome 4, since Kotlin, MVVM, coroutines, and RecyclerView are industry-standard tools, and it partially meets Outcome 3 through the design trade-offs I made, like adding more classes in exchange for code that's easier to test. It also supports Outcome 1, because the organized and documented code is much easier for other developers to review and contribute to. It does not fully address Outcome 5 on its own, which is covered by my database enhancement.</p>
+    </div>
+    <nav class="next-prev" aria-label="Portfolio pages">
+      <a href="code-review.html">← Code Review</a>
+      <a href="algorithms.html">Algorithms and Data Structures →</a>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Aubriana Wright · CS 499 Computer Science Capstone · Southern New Hampshire University</span>
+    <span><a href="https://github.com/AubriW">GitHub</a> · <a href="https://github.com/AubriW/CS499-Weight-Tracking-App">App Repository</a></span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>

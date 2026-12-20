@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Review | Aubriana Wright</title>
+<meta name="description" content="Video code review of the original CS 360 Weight Tracking App and the enhancement plan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Aubriana Wright <span>·</span> ePortfolio</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+<li><a href="index.html">Self-Assessment</a></li>
+<li><a href="code-review.html" aria-current="page">Code Review</a></li>
+<li><a href="software-design.html">Software Design</a></li>
+<li><a href="algorithms.html">Algorithms</a></li>
+<li><a href="databases.html">Databases</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Milestone One</p>
+    <h1>Code Review</h1>
+    <p>A walkthrough of the original CS 360 Weight Tracking App before any enhancements. I explain what the app does, analyze the code for structure, logic, efficiency, and security, and walk through my enhancement plan for all three categories.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="video" id="video"></div>
+    <p style="margin-top:1rem"><a id="video-link" href="#">Open the video on YouTube</a></p>
+
+    <div class="two-col" style="margin-top:2rem">
+      <div class="card">
+        <h3>What the review covers</h3>
+        <p><strong>Existing functionality.</strong> A demo of the login, home, and SMS screens and a tour of the five original Java classes.</p>
+        <p><strong>Code analysis.</strong> Structure, documentation, variables, arithmetic, loops and branches, defensive programming, and security, following the CS 499 code review checklist.</p>
+        <p><strong>Enhancements.</strong> The plan for software design, algorithms and data structures, and databases, and how each one maps to the course outcomes.</p>
+      </div>
+      <div class="card">
+        <h3>Main issues found</h3>
+        <p>Most logic packed into one 288-line screen class, database work on the main thread, a goal check that misses overshooting, dates that sort alphabetically, plain text passwords, unlimited login attempts, and an upgrade method that deletes all data.</p>
+        <a class="more" href="https://github.com/AubriW/CS360">View the original code</a>
+      </div>
+    </div>
+
+    <h2 style="margin-top:2.5rem">Course Outcomes Covered</h2>
+    <ul class="outcomes"><li><strong>Outcome 1</strong> Collaboration through code review</li><li><strong>Outcome 2</strong> Clear communication for peers and managers</li><li><strong>Outcome 3</strong> Evaluating design and algorithms</li><li><strong>Outcome 4</strong> Planning industry-standard tools</li><li><strong>Outcome 5</strong> Identifying security flaws</li></ul>
+  </div>
+</section>
+<script>
+  // paste your youtube video id here (the part after watch?v= or youtu.be/)
+  const VIDEO_ID = "YOUR_VIDEO_ID";
+
+  const box = document.getElementById('video');
+  const link = document.getElementById('video-link');
+  if (VIDEO_ID && VIDEO_ID !== "YOUR_VIDEO_ID") {
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '" title="Code review video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    link.href = 'https://youtu.be/' + VIDEO_ID;
+  } else {
+    box.innerHTML = '<div class="placeholder"><p>The code review video will appear here.</p></div>';
+    link.style.display = 'none';
+  }
+</script>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Aubriana Wright · CS 499 Computer Science Capstone · Southern New Hampshire University</span>
+    <span><a href="https://github.com/AubriW">GitHub</a> · <a href="https://github.com/AubriW/CS499-Weight-Tracking-App">App Repository</a></span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>

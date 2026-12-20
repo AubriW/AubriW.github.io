@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms and Data Structures | Aubriana Wright</title>
+<meta name="description" content="Enhancement Two of Aubriana Wright&#x27;s CS 499 ePortfolio: Algorithms and Data Structures.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Aubriana Wright <span>·</span> ePortfolio</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+<li><a href="index.html">Self-Assessment</a></li>
+<li><a href="code-review.html">Code Review</a></li>
+<li><a href="software-design.html">Software Design</a></li>
+<li><a href="algorithms.html" aria-current="page">Algorithms</a></li>
+<li><a href="databases.html">Databases</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Enhancement Two</p>
+    <h1>Algorithms and Data Structures</h1>
+    <p>I fixed real data bugs and added a Progress Insights feature built on efficient algorithms, with tests that prove the fast versions match simple brute-force versions.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/AubriW/CS499-Weight-Tracking-App">Enhanced code</a>
+      <a class="btn btn-ghost" href="https://github.com/AubriW/CS360">Original code</a>
+      <a class="btn btn-ghost" href="#narrative">Narrative</a>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>Before and After</h2></div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th scope="col">Area</th><th scope="col">Original (CS 360)</th><th scope="col">Enhanced (CS 499)</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Date order</th><td>Dates saved as text, so they sorted alphabetically</td><td>Real dates sorted once, O(n log n)</td></tr>
+<tr><th scope="row">Same-day entries</th><td>Duplicates allowed</td><td>HashMap lookup by date, O(1), updates instead of duplicating</td></tr>
+<tr><th scope="row">Progress</th><td>Just a list of numbers</td><td>7-day moving average with a sliding window, O(n) instead of O(n × k)</td></tr>
+<tr><th scope="row">Trend</th><td>None</td><td>Linear regression over 30 days with an estimated goal date</td></tr>
+<tr><th scope="row">History filter</th><td>None</td><td>7 Days, 30 Days, and All using binary search, O(log n)</td></tr>
+<tr><th scope="row">Goal check</th><td>Only within 0.5 lbs, so passing the goal was missed</td><td>Direction-aware, and notifies only the first time the goal is crossed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:2rem">
+      <div class="card">
+        <h3>Key files</h3>
+        <ul>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/domain/ProgressAnalyzer.kt">ProgressAnalyzer.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/domain/GoalChecker.kt">GoalChecker.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/domain/DateFormats.kt">DateFormats.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/ui/main/WeightViewModel.kt">WeightViewModel.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/test/java/com/example/cs360weighttrackingaubrianawright/domain/ProgressAnalyzerTest.kt">ProgressAnalyzerTest.kt</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Course outcomes</h3>
+        <ul class="outcomes"><li><strong>Outcome 3</strong> Algorithms and trade-offs</li><li><strong>Outcome 4</strong> Features that deliver value</li></ul>
+        <p style="margin-top:1rem">Downloads: <a href="files/Narrative_Enhancement_Two_Algorithms_Wright.docx">narrative (Word)</a> · <a href="files/Original_Weight_Tracking_App_CS360.zip">original code (zip)</a> · <a href="files/Enhanced_Weight_Tracking_App_CS499.zip">enhanced code (zip)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="narrative" style="background:#fff;border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Narrative</p><h2>Enhancement Two (Algorithms and Data Structures)</h2></div>
+    <div class="prose">
+<h3>Briefly describe the artifact. What is it? When was it created?</h3>
+<p>The artifact is my Weight Tracking App, an Android app I originally created in Java for CS 360 Mobile Architecture and Programming in the summer of 2025. After rewriting it in Kotlin in my first enhancement, I used this enhancement to fix problems in how the app handled its data and to add a new Progress Insights feature that helps users understand their progress.</p>
+<h3>Justify the inclusion of the artifact in your ePortfolio.</h3>
+<p>I chose this app because the original version had real data problems that users would notice. Dates were saved as text, so they sorted alphabetically and December 2025 showed up as newer than January 2026. The goal check only worked if a weight landed within half a pound of the goal, so someone going from 151 to 149 with a goal of 150 never got their notification. Users could also log more than one weight per day, and the app only showed a list of numbers with no sense of progress.</p>
+<p>Each fix uses an algorithm or data structure for a specific reason. The app now sorts entries once by their real date, so every other feature can rely on that order. A HashMap with the date as the key makes checking for today's entry take constant time, so the app updates it instead of adding a duplicate. The Progress card shows a 7-day moving average built with a sliding window, which brings the work down from O(n × k) to O(n), and uses linear regression to find the weekly trend and estimate when the user will reach their goal. The new 7 Days, 30 Days, and All filter uses binary search, which is O(log n) instead of checking every entry. The goal check now knows whether the user is losing or gaining weight and only notifies them the first time they reach their goal. The skills this shows are choosing the right data structure, designing efficient algorithms, analyzing time complexity, and testing edge cases.</p>
+<h3>Reflect on the process of enhancing the artifact.</h3>
+<p>This enhancement made Big O feel real instead of just something from class. I learned to think about how much work my code does as the data grows, and how important it is to test edge cases like an empty history or two entries on the same day. The biggest challenge was getting the binary search boundaries right, since it's easy to be off by one and leave out the first or last day of a range. I wrote tests that compare it against a simple loop on 1,000 entries, and tests that compare the fast moving average against a slow brute-force version. I also had to make sure the app could still read entries saved in the old date format, which I confirmed when my older entries still loaded correctly after the update.</p>
+<p>My instructor accepted this milestone without asking for changes, so I focused on polishing it by rewriting the comments in plain language and documenting each algorithm and its time complexity in ENHANCEMENTS.md. This enhancement fully meets Outcome 3, since I designed and evaluated solutions using algorithmic principles and managed trade-offs, like using a little extra memory for the HashMap in exchange for much faster lookups. It also meets Outcome 4 by turning raw data into features that give users real value. I decided not to add the line chart from my original plan so I could focus on the algorithms and their tests.</p>
+    </div>
+    <nav class="next-prev" aria-label="Portfolio pages">
+      <a href="software-design.html">← Software Design and Engineering</a>
+      <a href="databases.html">Databases →</a>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Aubriana Wright · CS 499 Computer Science Capstone · Southern New Hampshire University</span>
+    <span><a href="https://github.com/AubriW">GitHub</a> · <a href="https://github.com/AubriW/CS499-Weight-Tracking-App">App Repository</a></span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>

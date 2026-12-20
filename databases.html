@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases | Aubriana Wright</title>
+<meta name="description" content="Enhancement Three of Aubriana Wright&#x27;s CS 499 ePortfolio: Databases.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Aubriana Wright <span>·</span> ePortfolio</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+<li><a href="index.html">Self-Assessment</a></li>
+<li><a href="code-review.html">Code Review</a></li>
+<li><a href="software-design.html">Software Design</a></li>
+<li><a href="algorithms.html">Algorithms</a></li>
+<li><a href="databases.html" aria-current="page">Databases</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Enhancement Three</p>
+    <h1>Databases</h1>
+    <p>I moved the app to Room and redesigned the database with security in mind, then wrote an upgrade that keeps every user's existing data.</p>
+    <div class="buttons">
+      <a class="btn btn-primary" href="https://github.com/AubriW/CS499-Weight-Tracking-App">Enhanced code</a>
+      <a class="btn btn-ghost" href="https://github.com/AubriW/CS360">Original code</a>
+      <a class="btn btn-ghost" href="#narrative">Narrative</a>
+    </div>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <div class="section-head"><h2>Before and After</h2></div>
+    <div class="table-scroll">
+      <table class="compare">
+        <thead><tr><th scope="col">Area</th><th scope="col">Original (CS 360)</th><th scope="col">Enhanced (CS 499)</th></tr></thead>
+        <tbody>
+<tr><th scope="row">Database layer</th><td>Hand-written SQLiteOpenHelper and raw SQL</td><td>Room with entities and compile-time checked queries</td></tr>
+<tr><th scope="row">Passwords</th><td>Stored in plain text</td><td>PBKDF2 hashing with 600,000 rounds and a unique salt per user</td></tr>
+<tr><th scope="row">Login attempts</th><td>Unlimited guesses</td><td>Account locks for 5 minutes after 5 wrong passwords</td></tr>
+<tr><th scope="row">Relationships and rules</th><td>No foreign key, no data rules</td><td>Foreign key with cascade delete, unique rules, and triggers that block impossible weights</td></tr>
+<tr><th scope="row">Performance</th><td>No indexes</td><td>Indexes on username and on each user's entries by date</td></tr>
+<tr><th scope="row">Upgrades</th><td>onUpgrade deleted every table</td><td>Migration that keeps all valid data and hashes old passwords</td></tr>
+<tr><th scope="row">Privacy</th><td>One phone number shared by every account</td><td>Each user's number saved with their own account</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="two-col" style="margin-top:2rem">
+      <div class="card">
+        <h3>Key files</h3>
+        <ul>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/data/db/AppDatabase.kt">AppDatabase.kt (migration)</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/data/db/Entities.kt">Entities.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/data/db/DatabaseSchema.kt">DatabaseSchema.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/main/java/com/example/cs360weighttrackingaubrianawright/security/PasswordHasher.kt">PasswordHasher.kt</a></li>
+<li><a href="https://github.com/AubriW/CS499-Weight-Tracking-App/blob/master/app/src/test/java/com/example/cs360weighttrackingaubrianawright/data/UserRepositoryTest.kt">UserRepositoryTest.kt</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Course outcomes</h3>
+        <ul class="outcomes"><li><strong>Outcome 5</strong> Security mindset</li><li><strong>Outcome 4</strong> Industry-standard tools</li><li><strong>Outcome 3</strong> Security and speed trade-offs</li></ul>
+        <p style="margin-top:1rem">Downloads: <a href="files/Narrative_Enhancement_Three_Databases_Wright.docx">narrative (Word)</a> · <a href="files/Original_Weight_Tracking_App_CS360.zip">original code (zip)</a> · <a href="files/Enhanced_Weight_Tracking_App_CS499.zip">enhanced code (zip)</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="narrative" style="background:#fff;border-top:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Narrative</p><h2>Enhancement Three (Databases)</h2></div>
+    <div class="prose">
+<h3>Briefly describe the artifact. What is it? When was it created?</h3>
+<p>The artifact is my Weight Tracking App, an Android app I originally created in Java for CS 360 Mobile Architecture and Programming in the summer of 2025. After rewriting it in Kotlin and adding Progress Insights in my first two enhancements, I used this enhancement to redesign the database that stores every user's account and weight history, and to make that data much more secure.</p>
+<h3>Justify the inclusion of the artifact in your ePortfolio.</h3>
+<p>I chose this app because its original database had serious problems that a real app couldn't have. Passwords were saved in plain text, so anyone who got the database file could read every password. There was no limit on password guesses, nothing linked a weight entry to its user, and the upgrade code deleted every table, so any update would have wiped out everyone's data. The SMS phone number was also shared by every account on the phone, so one person's goal text could go to someone else.</p>
+<p>To fix these, I moved the app to Room, Android's official database library, which checks every query while the app is being built. Passwords are now hashed with PBKDF2 at 600,000 rounds, which is what OWASP recommends (OWASP Foundation, n.d.), and each user gets their own random salt. After five wrong passwords, the account locks for five minutes, and a wrong username takes about as long as a wrong password so attackers can't tell which accounts are real. I redesigned the tables with a foreign key, unique rules so there can't be duplicate usernames or two entries on the same day, indexes so each user's history loads quickly, and database triggers that block impossible weights. Each user now has their own phone number saved with their account. Most importantly, I wrote an upgrade that keeps everyone's existing data and hashes their old passwords so they can still log in the same way. The project now has 95 unit tests. The skills this shows are database design, secure password storage, data migration, and thinking like an attacker.</p>
+<h3>Reflect on the process of enhancing the artifact.</h3>
+<p>The biggest thing I learned is that protecting user data has to be planned into the database from the start, and that changing the database of an app people already use is much harder than building a new one, because their data has to survive the change. The hardest part was the upgrade itself. Room checks that the new tables match exactly, and I found that deleting the old tables in the wrong order could have erased everyone's weight history because of the new delete rule. I changed the order of the steps and tested the upgrade with foreign keys turned on to prove no data was lost. I also had to balance security with usability by choosing a hashing strength that stops attackers but still lets users log in in about a second.</p>
+<p>My instructor accepted this milestone without asking for changes, so I polished it by adding a README to the app's GitHub repository that explains the security design, and by keeping all of the database rules and SQL in one place so they're easy to review. This enhancement fully meets Outcome 5, since every change came from thinking about how an attacker or bad data could hurt the app and its users. It also meets Outcome 4 through industry-standard tools like Room, PBKDF2, and database migrations, and supports Outcome 3 through the trade-offs between security and speed. One update to my original plan is that I also moved phone numbers into each user's account after noticing it was a privacy problem, and I raised the minimum Android version to 8.0 so the stronger hashing would work on every phone that runs the app.</p>
+<h3>References</h3>
+<div class="refs"><p>OWASP Foundation. (n.d.). <em>Password storage cheat sheet</em>. OWASP Cheat Sheet Series. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html</a></p></div>
+    </div>
+    <nav class="next-prev" aria-label="Portfolio pages">
+      <a href="algorithms.html">← Algorithms and Data Structures</a>
+      <a href="index.html">Back to Self-Assessment →</a>
+    </nav>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Aubriana Wright · CS 499 Computer Science Capstone · Southern New Hampshire University</span>
+    <span><a href="https://github.com/AubriW">GitHub</a> · <a href="https://github.com/AubriW/CS499-Weight-Tracking-App">App Repository</a></span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Professional Self-Assessment | Aubriana Wright</title>
+<meta name="description" content="Aubriana Wright&#x27;s CS 499 ePortfolio: a professional self-assessment and an Android app enhanced in software design, algorithms, and databases.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Aubriana Wright <span>·</span> ePortfolio</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+<li><a href="index.html" aria-current="page">Self-Assessment</a></li>
+<li><a href="code-review.html">Code Review</a></li>
+<li><a href="software-design.html">Software Design</a></li>
+<li><a href="algorithms.html">Algorithms</a></li>
+<li><a href="databases.html">Databases</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Computer Science · Software Engineering</p>
+      <h1>Aubriana Wright</h1>
+      <p class="lead">Aspiring mobile application developer. This ePortfolio shows how I took my first Android app and rebuilt it in Kotlin, made it smarter with efficient algorithms, and secured its data.</p>
+      <div class="buttons">
+        <a class="btn btn-primary" href="#self-assessment">Read my self-assessment</a>
+        <a class="btn btn-ghost" href="code-review.html">Watch the code review</a>
+        <a class="btn btn-ghost" href="https://github.com/AubriW/CS499-Weight-Tracking-App">View the code</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="phone"><img src="images/app-home.png" alt="Home screen of the enhanced Weight Tracking App showing the goal and daily weight fields, the Your Progress card, the 7 Days, 30 Days, and All filter, and the weight history list" width="468" height="1036"></div>
+      <figcaption>The enhanced Weight Tracking App</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="explore">Explore the Portfolio</h2>
+      <p>One Android app, enhanced in all three key areas of computer science.</p>
+    </div>
+    <div class="grid grid-4">
+      <a class="card card-link" href="code-review.html">
+        <span class="tag">Start here</span>
+        <h3>Code Review</h3>
+        <p>A video walkthrough of the original app, its weaknesses, and my enhancement plan.</p>
+        <span class="more">Watch</span>
+      </a>
+      <a class="card card-link" href="software-design.html">
+        <span class="tag">Enhancement 1</span>
+        <h3>Software Design</h3>
+        <p>Java to Kotlin, MVVM architecture, background database work, and unit tests.</p>
+        <span class="more">View</span>
+      </a>
+      <a class="card card-link" href="algorithms.html">
+        <span class="tag">Enhancement 2</span>
+        <h3>Algorithms</h3>
+        <p>Moving average, trend prediction, HashMap lookups, and binary search filtering.</p>
+        <span class="more">View</span>
+      </a>
+      <a class="card card-link" href="databases.html">
+        <span class="tag">Enhancement 3</span>
+        <h3>Databases</h3>
+        <p>Room, salted password hashing, account lockout, and a safe data migration.</p>
+        <span class="more">View</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="self-assessment" aria-labelledby="sa-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Introduction</p>
+      <h2 id="sa-title">Professional Self-Assessment</h2>
+    </div>
+    <div class="prose">
+<p>When I started the Computer Science program at Southern New Hampshire University about three years ago, I mostly thought of programming as writing code that works. Finishing the program and building this ePortfolio changed how I see it. Now I think about the whole picture, including how an app is structured, how it handles data, how it protects the people using it, and how other developers will understand it after I'm done. My goal is to become a mobile application developer, ideally at a smaller start-up where I can grow along with the company. That goal is what shaped this portfolio. Instead of picking three unrelated projects, I took the first full mobile app I ever built and improved it in every area a real Android team would care about, so the portfolio shows how a single project can grow from a class assignment into something much closer to a professional product.</p>
+<h3>Collaborating in a Team Environment</h3>
+<p>A lot of my collaboration experience has come from outside of code. At H-E-B, I work as a Total Store Sanitation Specialist and serve as Secondary Lead, which means I direct the sanitation team whenever the primary lead is off. Running a shift taught me how to divide up work, check that it gets done right, and communicate clearly when plans change, which are the same skills that matter on a development team. In the program, I worked with classmates through discussion boards and peer reviews in almost every course, where I had to give useful feedback on other people's work and take feedback on mine. In CS 499, I kept my code on GitHub with clear commit messages, organized it into folders that each have one job, and wrote an ENHANCEMENTS.md file so another developer could understand the project without needing me to explain it. My code review video also follows the kind of review process that teams use to catch problems before code is merged.</p>
+<h3>Communicating with Stakeholders</h3>
+<p>The program taught me that the same idea has to be explained differently depending on who is listening. In CS 319, I analyzed apps like Windows Task Manager and Discord from the user's point of view and created wireframes in Lucidchart, which taught me to think about the people using the software and not just the code. In my social science coursework, I wrote a multi-module project on how AI is affecting lower-wage workers, which meant explaining a technical topic to a non-technical audience. In this capstone, I wrote an enhancement plan, a narrative for each enhancement, and comments in plain language throughout my code, and I recorded a code review meant for a manager or a peer. Each of these had a different audience, and I adjusted how technical I was for each one.</p>
+<h3>Data Structures and Algorithms</h3>
+<p>Data structures and algorithms used to feel like something I only needed for exams, but this program showed me how much they affect real users. For my algorithms enhancement, I replaced a date sort that was accidentally alphabetical, used a HashMap so checking for today's entry takes constant time, built a 7-day moving average with a sliding window that brought the work down from O(n × k) to O(n), used linear regression to predict a user's goal date, and used binary search to filter history in O(log n) time. I also wrote tests that compare my faster versions against simple brute-force versions on 1,000 entries to prove they give the same results. Outside of this portfolio, I built a Morse code state machine and a full thermostat program on a Raspberry Pi in CS 350, which taught me how to manage program logic when hardware and timing are involved.</p>
+<h3>Software Engineering and Databases</h3>
+<p>My biggest software engineering growth came from learning to organize code so it can grow. For my first enhancement, I rewrote my weight tracking app from Java to Kotlin and restructured it into MVVM, which split an almost 300-line screen class into separate layers for the screen, the logic, and the data. That change made it possible to write unit tests for code that was impossible to test before, and the project now has 95 passing tests. On the database side, I worked with SQLite and Room on Android, and in CS 465 I built Travlr Getaways, a full stack MEAN application using MongoDB, Express, Angular, and Node.js, along with a software design document. For my database enhancement, I moved my app to Room and redesigned the database with foreign keys, unique rules, indexes, and database triggers, and I wrote an upgrade that keeps every user's existing data instead of deleting it.</p>
+<h3>Security</h3>
+<p>CS 405 changed the way I look at code. Working through activities on buffer overflows, numeric overflow, and SQL injection, and writing unit tests with Google Test that try to break code on purpose, taught me to assume that input can't be trusted. I brought that mindset into this capstone. The original version of my app stored passwords in plain text and allowed unlimited guesses. The enhanced version hashes passwords with PBKDF2 at 600,000 rounds with a unique salt for each user, locks an account for five minutes after five wrong passwords, gives the same message whether the username or the password is wrong, and stores each user's phone number privately with their own account. I also made the database itself reject impossible values, so even a bug somewhere else in the app couldn't save bad data.</p>
+<h3>How the Artifacts Fit Together</h3>
+<p>Every enhancement in this ePortfolio was made to the same artifact, my Weight Tracking App from CS 360 Mobile Architecture and Programming, which lets users log their weight, set a goal, and get a text message when they reach it. Using one app for all three categories shows how each skill builds on the last. The software design enhancement gave the app a clean structure in Kotlin and MVVM. That structure made the algorithms enhancement possible, since the new Progress Insights feature could be built and tested on its own without touching the screens. The database enhancement then protected all of that data with secure logins and a stronger database design. Together, they show the range of skills I'd bring to a mobile development team, from organizing an app and making it efficient to keeping its users' data safe.</p>
+<p>The rest of this ePortfolio starts with my code review, where I walk through the original app and explain what I planned to improve. After that, each enhancement has its own page with the original code, the enhanced code, and a narrative that explains what I changed, what I learned, and which course outcomes it meets.</p>
+      <p><a class="btn btn-ghost" href="files/Professional_Self_Assessment_Wright.docx">Download as Word document</a></p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="skills">
+  <div class="wrap">
+    <div class="section-head"><h2 id="skills">Skills at a Glance</h2></div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Mobile and Languages</h3><p>Kotlin, Java, Android SDK, MVVM, Kotlin Coroutines, RecyclerView, ViewBinding, C++, Python, JavaScript</p></div>
+      <div class="card"><h3>Data</h3><p>Room, SQLite, SQL schema design, migrations, MongoDB, MEAN stack (MongoDB, Express, Angular, Node.js)</p></div>
+      <div class="card"><h3>Quality and Security</h3><p>JUnit and Google Test unit testing, code review, PBKDF2 password hashing, input validation, secure coding practices</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>Aubriana Wright · CS 499 Computer Science Capstone · Southern New Hampshire University</span>
+    <span><a href="https://github.com/AubriW">GitHub</a> · <a href="https://github.com/AubriW/CS499-Weight-Tracking-App">App Repository</a></span>
+  </div>
+</footer>
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+</script>
+</body>
+</html>
